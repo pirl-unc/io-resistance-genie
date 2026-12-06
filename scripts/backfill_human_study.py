@@ -353,7 +353,7 @@ def main() -> None:
                 del r["human_study"]
         out_lines.append(json.dumps(r, ensure_ascii=False))
 
-    new_text = "\n".join(out_lines) + ("\n" if lines and lines[-1] == "" else "\n")
+    new_text = "\n".join(out_lines) + "\n"
     old_text = src.read_text()
 
     if missing:

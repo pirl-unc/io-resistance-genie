@@ -12,19 +12,18 @@ deduplicating against whatever is already there.
 
 from __future__ import annotations
 
-import json
 import sys
-from datetime import date
 from pathlib import Path
 
 import httpx
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from fetch import load_seen_ids, record_to_paper  # noqa: E402
-from lib.europepmc import SEARCH_URL  # noqa: E402
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.fetch import load_seen_ids, record_to_paper
+from scripts.lib.europepmc import SEARCH_URL
+
 PAPERS_PATH = REPO_ROOT / "data" / "papers.jsonl"
 RUN_DIR = REPO_ROOT / "run"
 

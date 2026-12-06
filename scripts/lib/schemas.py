@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from enum import Enum
-from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -86,16 +85,16 @@ class Paper(BaseModel):
     """Canonical record for a single paper. Append-only to data/papers.jsonl."""
 
     id: str
-    pmid: Optional[str] = None
-    pmcid: Optional[str] = None
-    doi: Optional[str] = None
+    pmid: str | None = None
+    pmcid: str | None = None
+    doi: str | None = None
     title: str
     authors: list[str] = Field(default_factory=list)
-    journal: Optional[str] = None
-    pub_date: Optional[date] = None
-    abstract: Optional[str] = None
+    journal: str | None = None
+    pub_date: date | None = None
+    abstract: str | None = None
     source: Source
-    url: Optional[str] = None
+    url: str | None = None
     is_open_access: bool = False
     ingest_date: date
 
@@ -114,13 +113,13 @@ class HumanStudyData(BaseModel):
     as "—" in the generated evidence tables.
     """
 
-    n_patients: Optional[int] = None           # single integer for the 'N' column
-    n_description: Optional[str] = None        # when n_patients alone misleads (e.g. pooled cohorts)
+    n_patients: int | None = None              # single integer for the 'N' column
+    n_description: str | None = None           # when n_patients alone misleads (e.g. pooled cohorts)
     feature: str                               # what is associated with response / OS / PFS
-    effect_type: Optional[str] = None          # "HR" | "OR" | "ORR" | "PFS" | "OS" | "DFS" | "RR" | ...
-    effect_value: Optional[str] = None         # point estimate as string: "0.50" | "52%" | "86.3% vs 76.2%"
-    effect_ci_or_p: Optional[str] = None       # "95% CI 0.02–0.39" or "p<0.001"
-    method: Optional[str] = None               # "WES" | "IHC" | "ctDNA" | "scRNA-seq" | "LOHHLA" | ...
+    effect_type: str | None = None             # "HR" | "OR" | "ORR" | "PFS" | "OS" | "DFS" | "RR" | ...
+    effect_value: str | None = None            # point estimate as string: "0.50" | "52%" | "86.3% vs 76.2%"
+    effect_ci_or_p: str | None = None          # "95% CI 0.02–0.39" or "p<0.001"
+    method: str | None = None                  # "WES" | "IHC" | "ctDNA" | "scRNA-seq" | "LOHHLA" | ...
 
 
 class PaperExtraction(BaseModel):
@@ -130,14 +129,14 @@ class PaperExtraction(BaseModel):
     mechanism_class: MechanismClass
     model_system: ModelSystem
     key_finding: str
-    intervention: Optional[str] = None
-    outcome: Optional[str] = None
-    effect_size: Optional[str] = None
+    intervention: str | None = None
+    outcome: str | None = None
+    effect_size: str | None = None
     confidence: Confidence
     caveats: list[str] = Field(default_factory=list)
-    surprising_why: Optional[str] = None
+    surprising_why: str | None = None
     extraction_date: date
-    human_study: Optional[HumanStudyData] = None
+    human_study: HumanStudyData | None = None
 
 
 class TriageDecision(BaseModel):

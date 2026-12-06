@@ -33,12 +33,12 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
-import sys as _sys
-_sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts.lib.schemas import HumanStudyData, ModelSystem  # noqa: E402
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.lib.schemas import HumanStudyData, ModelSystem
 
 HUMAN_MODELS = {
     ModelSystem.PATIENT_COHORT.value,
@@ -100,8 +100,8 @@ def page_slug(path: str) -> str:
     return Path(path).stem  # e.g. "tme-exclusion"
 
 
-def load_extractions() -> dict[str, tuple[str, Optional[HumanStudyData]]]:
-    d: dict[str, tuple[str, Optional[HumanStudyData]]] = {}
+def load_extractions() -> dict[str, tuple[str, HumanStudyData | None]]:
+    d: dict[str, tuple[str, HumanStudyData | None]] = {}
     with open("data/extractions.jsonl") as f:
         for line in f:
             r = json.loads(line)
@@ -207,14 +207,14 @@ def find_sections(text: str, page: str) -> list[Section]:
 
 def render_table(
     section: Section,
-    extractions: dict[str, tuple[str, Optional[HumanStudyData]]],
+    extractions: dict[str, tuple[str, HumanStudyData | None]],
     citations: dict[str, str],
     warnings: list[str],
 ) -> list[str]:
     """Return the list of lines (no trailing newline) that go between the
     START and END markers."""
     out: list[str] = []
-    out.append(f"### Human-study evidence")
+    out.append("### Human-study evidence")
     out.append("")
     rows: list[str] = []
     for pid in section.pmids:
@@ -279,8 +279,8 @@ def splice_block(
     """Return a new `lines` list with the generated block inserted (or updated
     in place) within the subsection body."""
     # Find existing markers within the section body.
-    start_idx: Optional[int] = None
-    end_idx: Optional[int] = None
+    start_idx: int | None = None
+    end_idx: int | None = None
     for k in range(section.body_start, section.body_end):
         if start_idx is None and MARKER_START_RE.match(lines[k]):
             start_idx = k
@@ -304,7 +304,7 @@ def splice_block(
 
 def process_file(
     path: str,
-    extractions: dict[str, tuple[str, Optional[HumanStudyData]]],
+    extractions: dict[str, tuple[str, HumanStudyData | None]],
     citations: dict[str, str],
     warnings: list[str],
 ) -> tuple[str, str]:

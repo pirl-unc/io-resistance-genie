@@ -11,16 +11,17 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-# Make `lib` importable whether run as a script or as a module.
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from lib.europepmc import build_query, search  # noqa: E402
-from lib.schemas import Paper, Source  # noqa: E402
-
+# Make `scripts` importable whether run as a script or as a module.
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.lib.europepmc import build_query, search
+from scripts.lib.schemas import Paper, Source
+
 DATA_DIR = REPO_ROOT / "data"
 RUN_DIR = REPO_ROOT / "run"
 PAPERS_PATH = DATA_DIR / "papers.jsonl"
@@ -183,7 +184,7 @@ def main() -> None:
             f.write(p.model_dump_json(exclude_none=True))
             f.write("\n")
     LAST_RUN_PATH.write_text(
-        json.dumps({"last_run": datetime.now(timezone.utc).isoformat()})
+        json.dumps({"last_run": datetime.now(UTC).isoformat()})
     )
     print(f"[fetch] appended to {PAPERS_PATH}, updated {LAST_RUN_PATH}", file=sys.stderr)
 
