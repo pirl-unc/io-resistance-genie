@@ -94,6 +94,7 @@ def load_old(args: argparse.Namespace, new_path: str) -> str | None:
     # git returns non-zero — treat as "no prior version, skip check".
     result = subprocess.run(
         ["git", "show", f"{args.old_ref}:{new_path}"],
+        check=False,
         capture_output=True,
         text=True,
     )

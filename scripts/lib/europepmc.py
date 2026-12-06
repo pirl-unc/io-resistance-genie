@@ -6,8 +6,8 @@ why we use it instead of hitting PubMed E-utilities and bioRxiv separately.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from datetime import date
-from typing import Iterator, Optional
 
 import httpx
 
@@ -55,7 +55,7 @@ def build_query(since: date) -> str:
 def search(
     query: str,
     page_size: int = 200,
-    client: Optional[httpx.Client] = None,
+    client: httpx.Client | None = None,
 ) -> Iterator[dict]:
     """Yield raw Europe PMC result records, paginating with cursorMark."""
     own_client = client is None
@@ -77,8 +77,7 @@ def search(
             results = data.get("resultList", {}).get("result", [])
             if not results:
                 break
-            for rec in results:
-                yield rec
+            yield from results
             next_cursor = data.get("nextCursorMark")
             if not next_cursor or next_cursor == cursor:
                 break
@@ -91,8 +90,8 @@ def search(
 def fetch_fulltext_xml(
     source: str,
     paper_id: str,
-    client: Optional[httpx.Client] = None,
-) -> Optional[str]:
+    client: httpx.Client | None = None,
+) -> str | None:
     """Fetch open-access full-text XML. Returns None if not available (404)."""
     own_client = client is None
     if client is None:
