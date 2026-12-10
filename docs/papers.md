@@ -1,9 +1,10 @@
 # Papers
 
-Every paper seen by the pipeline. **1086** total.
+Every paper seen by the pipeline. **1087** total.
 
 | Date | Title | Journal | Source | Links |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | Acquired resistance to anti-PD-1 therapy is associated with tumor-intrinsic macrophage reprogramming | Cancer Immunology Research | pubmed | [PMID](https://pubmed.ncbi.nlm.nih.gov/43137606/) [DOI](https://doi.org/10.1158/2326-6066.CIR-26-0099) |
 | 2026-11-17 | The MAGOH/hnRNPH1 axis promotes alternative splicing-derived soluble PD-L1 generation and attenuates PD-L1 blockade efficacy in gastric cancer | Cell Communication and Signaling | pubmed | [DOI](https://doi.org/10.1186/s12964-026-03379-w) |
 | 2026-10-24 | Neoadjuvant nivolumab with or without visugromab in muscle-invasive bladder cancer: the phase 2a GDFATHER-NEO trial | Nature Medicine | pubmed | [DOI](https://doi.org/10.1038/s41591-026-04740-9) |
 | 2026-10-08 | Tumor-intrinsic SIRPα drives anti-PD-1 resistance in esophageal cancer by coordinating proliferative dominance and T-cell exhaustion: A target for combinatorial immunotherapy | BMC Medicine | pubmed | [DOI](https://doi.org/10.1186/s12916-026-05213-z) |
